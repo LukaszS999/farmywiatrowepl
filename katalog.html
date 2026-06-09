@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog turbin – farmywiatrowe.pl</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <img src="logo.png" alt="logo" style="height:34px;mix-blend-mode:screen;">
+    farmywiatrowe.pl
+  </a>
+  <div class="menu">
+    <a href="index.html">Strona główna</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="farmy.html">Lista farm</a>
+    <a href="katalog.html">Katalog turbin</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="dane.html">Dane</a>
+  </div>
+  <button class="hamburger" onclick="this.previousElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Katalog turbin wiatrowych</h1>
+    <p>Dane z wind-turbine-models.com - 101 modeli</p>
+  </div>
+  <div class="katalog-wrap">
+    <table id="tabela-katalog">
+      <thead>
+        <tr>
+          <th scope="col" onclick="sortujKatalog(0)">Model</th>
+          <th scope="col" onclick="sortujKatalog(1)">Producent</th>
+          <th scope="col" onclick="sortujKatalog(2)">Moc (MW)</th>
+          <th scope="col" onclick="sortujKatalog(3)">Śr. rotora (m)</th>
+          <th scope="col" onclick="sortujKatalog(4)">Wys. piasta (m)</th>
+          <th scope="col" onclick="sortujKatalog(5)">Prędkość startowa</th>
+          <th scope="col" onclick="sortujKatalog(6)">Klasa wiatru</th>
+        </tr>
+      </thead>
+      <tbody id="cialo-katalog"></tbody>
+    </table>
+  </div>
+
+  <div style="background:#2e6b3e;border-radius:10px;padding:1.5rem;margin:1.5rem;color:#fff;">
+    <h2 style="margin:0 0 1rem;color:#fff;">Oblicz moc wiatraka</h2>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+      <label style="display:flex;flex-direction:column;gap:0.3rem;font-size:0.9rem;color:rgba(255,255,255,0.85);">
+        Średnica rotora (m)
+        <input type="text" id="srednica" size="6" style="padding:0.4rem 0.6rem;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;font-size:1rem;width:80px;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:0.3rem;font-size:0.9rem;color:rgba(255,255,255,0.85);">
+        Wysokość piasty (m)
+        <input type="text" id="wysokosc" size="6" style="padding:0.4rem 0.6rem;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;font-size:1rem;width:80px;">
+      </label>
+      <div style="display:flex;flex-direction:column;gap:0.3rem;">
+        <span style="font-size:0.9rem;color:rgba(255,255,255,0);">.</span>
+        <input type="button" value="Oblicz" onclick="moc();" style="padding:0.4rem 1.2rem;border-radius:6px;border:none;background:#fff;color:#2e6b3e;font-size:1rem;font-weight:700;cursor:pointer;">
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <label style="display:flex;flex-direction:column;gap:0.3rem;font-size:0.9rem;color:rgba(255,255,255,0.85);">
+        Moc (MW)
+        <input type="text" id="moc" size="40" readonly style="padding:0.4rem 0.6rem;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;font-size:1rem;max-width:400px;">
+      </label>
+    </div>
+  </div>
+</main>
+
+<script src="dane.js"></script>
+<script>
+  var daneKatalogu = TURBINE_SEED.map(function(r) { return r.slice(); });
+  var sortKatalog = { kolumna: 2, kierunek: -1 };
+
+  function sortujKatalog(kol) {
+    if (sortKatalog.kolumna === kol) sortKatalog.kierunek *= -1;
+    else { sortKatalog.kolumna = kol; sortKatalog.kierunek = kol <= 1 ? 1 : -1; }
+    renderujKatalog();
+  }
+
+  function renderujKatalog() {
+    var kol = sortKatalog.kolumna;
+    var kier = sortKatalog.kierunek;
+    var maxMoc = Math.max.apply(null, daneKatalogu.map(function(t) { return t[3]; }));
+
+    daneKatalogu.sort(function(a, b) {
+      var av = a[kol + 1], bv = b[kol + 1];
+      if (typeof av === 'string') return kier * av.localeCompare(bv);
+      return kier * (av - bv);
+    });
+
+    document.querySelectorAll('#tabela-katalog thead th').forEach(function(th, i) {
+      th.className = i === kol ? (kier === 1 ? 'rosnaco' : 'malejaco') : '';
+    });
+
+    document.getElementById('cialo-katalog').innerHTML = daneKatalogu.map(function(t) {
+      var szerokosc = Math.round(t[3] / maxMoc * 100);
+      return '<tr>' +
+        '<td>' + t[1] + '</td>' +
+        '<td>' + t[2] + '</td>' +
+        '<td>' + t[3] + ' MW</td>' +
+        '<td>' + t[4] + ' m</td>' +
+        '<td>' + t[5] + ' m</td>' +
+        '<td>' + t[6] + ' m/s</td>' +
+        '<td>' + t[7] + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  renderujKatalog();
+
+  function moc(){
+    let sred = parseInt(document.getElementById("srednica").value);
+    let wys = parseInt(document.getElementById("wysokosc").value);
+    let moctekst = "";
+    if(sred<0||wys<0){
+      moctekst = "Niepoprawne dane";
+    }else{
+      let temp = -3.033055 + 0.038813*sred + 0.023235 * wys;
+      if(temp<0){
+        moctekst = 0;
+      }else{
+        moctekst = -3.033055 + 0.038813*sred + 0.023235 * wys;
+      }
+    }
+    document.getElementById('moc').value = moctekst;
+  }
+</script>
+</body>
+</html>

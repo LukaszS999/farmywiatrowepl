@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa – farmywiatrowe.pl</title>
+  <link rel="stylesheet" href="styl.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <img src="logo.png" alt="logo" style="height:34px;mix-blend-mode:screen;">
+    farmywiatrowe.pl
+  </a>
+  <div class="menu">
+    <a href="index.html">Strona główna</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="farmy.html">Lista farm</a>
+    <a href="katalog.html">Katalog turbin</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="dane.html">Dane</a>
+  </div>
+  <button class="hamburger" onclick="this.previousElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Mapa farm wiatrowych</h1>
+    <p>Punkty grupują farmy na poziomie miasta — rozmiar odpowiada łącznej mocy.</p>
+  </div>
+  <div style="position:relative;">
+    <div id="map"></div>
+    <div class="tooltip-mapa" id="tooltip-mapa">
+      <b id="tt-nazwa"></b>
+      <span id="tt-info"></span>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="dane.js"></script>
+<script>
+  const mapa = L.map('map', { center: [52.1, 19.4], zoom: 6, preferCanvas: true });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap contributors, © CARTO'
+  }).addTo(mapa);
+
+  const maxMoc = Math.max(...MAP_CLUSTERS.map(c => c.moc));
+  const renderer = L.canvas({ padding: 0.5 });
+
+  MAP_CLUSTERS.forEach(function(cl) {
+    const r = Math.min(22, Math.max(6, 6 + Math.sqrt(cl.moc / maxMoc) * 16));
+    const kolor = cl.moc > 200 ? '#1c5228' : cl.moc > 80 ? '#2e8040' : cl.moc > 20 ? '#44a85c' : '#6dbe82';
+
+    L.circleMarker([cl.lat, cl.lng], {
+      renderer: renderer, radius: r,
+      fillColor: kolor, fillOpacity: 0.88,
+      color: 'rgba(255,255,255,0.5)', weight: 1.5
+    }).addTo(mapa)
+      .on('mouseover', function(e) {
+        document.getElementById('tt-nazwa').textContent = 'pow. ' + cl.p;
+        document.getElementById('tt-info').innerHTML = cl.r + '<br>' + cl.moc.toFixed(1) + ' MW · ' + cl.n + ' instalacji';
+        const tt = document.getElementById('tooltip-mapa');
+        const pole = document.getElementById('map').getBoundingClientRect();
+        const x = e.originalEvent.clientX - pole.left;
+        const y = e.originalEvent.clientY - pole.top;
+        tt.style.left = (x + 16 + 210 > pole.width ? x - 220 : x + 16) + 'px';
+        tt.style.top = Math.max(8, y - 50) + 'px';
+        tt.classList.add('widoczny');
+        this.setStyle({ fillOpacity: 1 });
+      })
+      .on('mouseout', function() {
+        document.getElementById('tooltip-mapa').classList.remove('widoczny');
+        this.setStyle({ fillOpacity: 0.88 });
+      });
+  });
+</script>
+</body>
+</html>

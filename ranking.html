@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking – farmywiatrowe.pl</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <img src="logo.png" alt="logo" style="height:34px;mix-blend-mode:screen;">
+    farmywiatrowe.pl
+  </a>
+  <div class="menu">
+    <a href="index.html">Strona główna</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="farmy.html">Lista farm</a>
+    <a href="katalog.html">Katalog turbin</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="dane.html">Dane</a>
+  </div>
+  <button class="hamburger" onclick="this.previousElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Ranking turbin</h1>
+    <p>Zagłosuj na swój ulubiony model</p>
+  </div>
+  <div class="ranking-wrap">
+    <div class="panel">
+      <div class="panel-naglowek">
+        <h2>Oddaj głos</h2>
+        <p>Wybierz model i zatwierdź</p>
+      </div>
+      <div class="panel-tresc">
+        <select id="wybor-turbiny"><option value="">— Wybierz model —</option></select>
+        <input type="text" id="imie-glosujacego" placeholder="Imię (opcjonalnie)">
+        <button class="btn-glosuj" onclick="oddajGlos()">Zagłosuj</button>
+        <div class="info-ok" id="info-ok">✓ Głos oddany!</div>
+        <div class="info-err" id="info-err">Wybierz najpierw model.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-naglowek">
+        <h2>TOP 5 — wyniki</h2>
+        <p>Aktualne głosowanie</p>
+      </div>
+      <div class="panel-tresc">
+        <div id="lista-rankingu"></div>
+        <p style="font-size:0.75rem;color:#9ca3af;margin-top:1rem;">Łącznie głosów: <strong id="suma-glosow">0</strong></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="dane.js"></script>
+<script>
+  var glosy = {};
+  TURBINE_SEED.forEach(function(t) { glosy[t[1]] = 0; });
+
+  var wybor = document.getElementById('wybor-turbiny');
+  TURBINE_SEED.forEach(function(t) {
+    var opcja = document.createElement('option');
+    opcja.value = t[1];
+    opcja.textContent = t[1] + ' — ' + t[2];
+    wybor.appendChild(opcja);
+  });
+
+  var juzGlosowal = false;
+
+  function oddajGlos() {
+    var model = wybor.value;
+    document.getElementById('info-ok').style.display = 'none';
+    document.getElementById('info-err').style.display = 'none';
+    if (!model) {
+      document.getElementById('info-err').textContent = 'Wybierz najpierw model.';
+      document.getElementById('info-err').style.display = 'block';
+      return;
+    }
+    if (juzGlosowal) {
+      document.getElementById('info-err').textContent = 'Już oddałeś głos w tej sesji.';
+      document.getElementById('info-err').style.display = 'block';
+      return;
+    }
+    glosy[model]++;
+    juzGlosowal = true;
+    document.getElementById('info-ok').style.display = 'block';
+    renderujRanking();
+  }
+
+  function renderujRanking() {
+    var posortowane = Object.entries(glosy).sort(function(a, b) { return b[1] - a[1]; }).slice(0, 5);
+    var suma = Object.values(glosy).reduce(function(s, v) { return s + v; }, 0);
+    document.getElementById('suma-glosow').textContent = suma;
+    var kolory = ['#1c5228', '#2e8040', '#44a85c', '#6dbe82', '#a3d4ae'];
+    document.getElementById('lista-rankingu').innerHTML = posortowane.map(function(item, i) {
+      var procent = suma ? Math.round(item[1] / suma * 100) : 0;
+      return '<div style="margin-bottom:0.75rem;">' +
+        '<div style="display:flex;gap:0.5rem;font-size:0.82rem;margin-bottom:3px;">' +
+          '<span style="color:#9ca3af;width:18px;font-weight:600;">#' + (i + 1) + '</span>' +
+          '<span style="flex:1;">' + item[0] + '</span>' +
+          '<span style="color:#256932;font-weight:600;">' + procent + '%</span>' +
+        '</div>' +
+        '<div style="height:4px;background:#f3f4f6;border-radius:2px;">' +
+          '<div style="height:4px;border-radius:2px;width:' + procent + '%;background:' + kolory[i] + ';"></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  renderujRanking();
+</script>
+</body>
+</html>

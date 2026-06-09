@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strona główna – farmywiatrowe.pl</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <img src="logo.png" alt="logo" style="height:34px;mix-blend-mode:screen;">
+    farmywiatrowe.pl
+  </a>
+  <div class="menu">
+    <a href="index.html">Strona główna</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="farmy.html">Lista farm</a>
+    <a href="katalog.html">Katalog turbin</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="dane.html">Dane</a>
+  </div>
+  <button class="hamburger" onclick="this.previousElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="home-content">
+
+    <div style="background:#2e6b3e;border-radius:10px;padding:1.5rem;margin:0.75rem 0 1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+      <img src="logo.png" alt="logo" style="height:140px;max-height:30vw;mix-blend-mode:screen;flex-shrink:0;">
+      <h1 style="margin:0;color:#fff;font-size:clamp(1.4rem,6vw,2.5rem);min-width:0;">Farmy wiatrowe<br>w Polsce</h1>
+    </div>
+	<h2 style="margin:0 0 0.5rem;color:#4c4e52;">O stronie</h2>
+    <p class="subtitle">Strona poświęcona jest farmom wiatrowym w Polsce. Dedykowana jest zarówno poszukującym informacji technicznych oraz pasjonatom energii odnawialnej, chcących dowiedzieć się więcej na temat energii wiatrowej w Polsce. <br> Na stronie można znaleźć interaktywną mapę obrazującą rozmieszczenie farm wiatrowych w Polsce, spis farm wraz ze szczegółowymi informacjami, katalog modeli turbin oraz ranking najlepszych turbin wietrznych tworzony przez społeczność. </p>
+
+	<h2 style="margin:1.5rem 0 0.5rem;color:#4c4e52;">Historia energii wiatrowej</h2>
+    <p class="subtitle">Już wieki temu ludzkość dostrzegła potężny potencjał wiatru, zaprzęgając go – obok słońca – do celów gospodarczych, takich jak suszenie zbiorów, mielenie zboża czy melioracja pól. Mało kto pamięta, że to również ta niewidzialna siła napędzała żaglowce, umożliwiając erę wielkich odkryć geograficznych.
+<br>
+Naukowe podwaliny pod produkcję prądu z wiatru położono w latach 20. XX wieku w Niemczech. Kluczową postacią stał się Albert Betz, który w 1919 roku obliczył, że maksymalna fizyczna wydajność aerodynamiczna wiatraka wynosi 59,3% (tzw. granica Betza). Jego wnioski dotyczące geometrii łopat do dziś stanowią fundament inżynierii wiatrowej. Z kolei praktyczny przełom dokonał się w Danii, gdzie w 1957 roku uruchomiono pierwszą w historii elektrownię o mocy 200 kW generującą prąd zmienny, która stała się bezpośrednim pierwowzorem współczesnych turbin wiatrowych.</p>
+
+	<h2 style="margin:1.5rem 0 0.5rem;color:#4c4e52;">Turbiny wiatrowe</h2>
+    <p class="subtitle" style="margin-bottom:0.5rem;">Łopaty turbiny wiatrowej wykonują od 13 do 20 obrotów na minutę – w zależności od technologii czy prędkości wiatru.  
+<br>
+Standardowy czas pracy turbiny wiatrowej zamyka się w granicach 20–25 lat. Okres ten można jednak wydłużyć nawet do 35 lat, decydując się na tzw. repowering. Proces ten polega na wymianie wysłużonych urządzeń na nowoczesne i znacznie efektywniejsze modele, co pozwala nawet podwoić pierwotne możliwości produkcyjne całej farmy.</p>
+    
+	<h3 style="margin:0.5rem 0 0.25rem;color:#4c4e52;">Budowa turbiny</h3>
+<ul style="margin:0 0 1.5rem 1.5rem;color:#4b5563;line-height:1.9;font-size:0.95rem;">
+		<li>Łopata wirnika</li>
+		<li>Piasta</li>
+		<li>Gondola</li>
+		<li>Wieża</li>
+		<li>Sterowniki, transformatory i energoelektryka</li>
+	</ul>
+	<div class="kafelki" style="flex-wrap:wrap;">
+      <div class="kafelek" onclick="location.href='mapa.html'" style="flex:1 1 calc(50% - 0.375rem);flex-direction:column;align-items:flex-start;padding:1.25rem 1.25rem;gap:0.6rem;">
+        <div class="kafelek-ikona"><svg viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg></div>
+        <div><h3 style="font-size:0.95rem;margin-bottom:3px;">Mapa</h3><p style="font-size:0.78rem;color:#9ca3af;line-height:1.4;">Lokalizacje farm pogrupowane po miastach</p></div>
+      </div>
+      <div class="kafelek" onclick="location.href='farmy.html'" style="flex:1 1 calc(50% - 0.375rem);flex-direction:column;align-items:flex-start;padding:1.25rem 1.25rem;gap:0.6rem;">
+        <div class="kafelek-ikona"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <div><h3 style="font-size:0.95rem;margin-bottom:3px;">Lista farm</h3><p style="font-size:0.78rem;color:#9ca3af;line-height:1.4;">Filtrowanie po nazwie, województwie i mocy</p></div>
+      </div>
+      <div class="kafelek" onclick="location.href='katalog.html'" style="flex:1 1 calc(50% - 0.375rem);flex-direction:column;align-items:flex-start;padding:1.25rem 1.25rem;gap:0.6rem;">
+        <div class="kafelek-ikona"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+        <div><h3 style="font-size:0.95rem;margin-bottom:3px;">Katalog turbin</h3><p style="font-size:0.78rem;color:#9ca3af;line-height:1.4;">101 modeli — moc, rotor, prędkość startowa</p></div>
+      </div>
+      <div class="kafelek" onclick="location.href='ranking.html'" style="flex:1 1 calc(50% - 0.375rem);flex-direction:column;align-items:flex-start;padding:1.25rem 1.25rem;gap:0.6rem;">
+        <div class="kafelek-ikona"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div><h3 style="font-size:0.95rem;margin-bottom:3px;">Ranking</h3><p style="font-size:0.78rem;color:#9ca3af;line-height:1.4;">Zagłosuj na ulubiony model turbiny</p></div>
+      </div>
+      <div class="kafelek" onclick="location.href='dane.html'" style="flex:1 1 calc(50% - 0.375rem);flex-direction:column;align-items:flex-start;padding:1.25rem 1.25rem;gap:0.6rem;">
+        <div class="kafelek-ikona"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div><h3 style="font-size:0.95rem;margin-bottom:3px;">Baza danych</h3><p style="font-size:0.78rem;color:#9ca3af;line-height:1.4;">Dane z rejestru URE</p></div>
+      </div>
+    </div>
+
+    <div class="kafelki" style="margin-top:1.5rem;flex-wrap:wrap;">
+      <div class="kafelek" style="background:#133a1e;border-color:#1c5228;flex-direction:column;text-align:center;flex:1 1 120px;min-width:0;">
+        <div class="liczba" style="color:#fff;">9,0 GW</div>
+        <div class="opis" style="color:rgba(255,255,255,0.5);">moc<br>zainstalowana</div>
+      </div>
+      <div class="kafelek" style="background:#133a1e;border-color:#1c5228;flex-direction:column;text-align:center;flex:1 1 120px;min-width:0;">
+        <div class="liczba" style="color:#fff;">1 495</div>
+        <div class="opis" style="color:rgba(255,255,255,0.5);">instalacji<br>w rejestrze URE</div>
+      </div>
+      <div class="kafelek" style="background:#133a1e;border-color:#1c5228;flex-direction:column;text-align:center;flex:1 1 120px;min-width:0;">
+        <div class="liczba" style="color:#fff;">~18%</div>
+        <div class="opis" style="color:rgba(255,255,255,0.5);">udział w miksie<br>energetycznym</div>
+      </div>
+      <div class="kafelek" style="background:#133a1e;border-color:#1c5228;flex-direction:column;text-align:center;flex:1 1 120px;min-width:0;">
+        <div class="liczba" style="color:#fff;">101</div>
+        <div class="opis" style="color:rgba(255,255,255,0.5);">modeli turbin<br>w katalogu</div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Maria Stasak i Łukasz Schab </footer>
+
+</body>
+</html>

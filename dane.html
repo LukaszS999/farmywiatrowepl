@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baza danych – farmywiatrowe.pl</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <img src="logo.png" alt="logo" style="height:34px;mix-blend-mode:screen;">
+    farmywiatrowe.pl
+  </a>
+  <div class="menu">
+    <a href="index.html">Strona główna</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="farmy.html">Lista farm</a>
+    <a href="katalog.html">Katalog turbin</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="dane.html">Dane</a>
+  </div>
+  <button class="hamburger" onclick="this.previousElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Baza danych farm wiatrowych</h1>
+    <p>Dane z rejestru URE</p>
+  </div>
+  <div class="dane-wrap">
+    <div class="dane-info" id="dane-info">Ładowanie bazy danych…</div>
+    <div class="tabela-wrap">
+      <table class="tabela-danych">
+        <thead id="naglowki-danych"></thead>
+        <tbody id="wiersze-danych"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="dane.js"></script>
+<script>
+  var baza = null;
+  var kolumnyBazy = null, wierszeBazy = null, sortBaza = { kol: 3, kier: -1 };
+
+  initSqlJs({
+    locateFile: function(plik) {
+      return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/' + plik;
+    }
+  }).then(function(SQL) {
+    baza = new SQL.Database();
+    baza.run('CREATE TABLE farmy (id INTEGER PRIMARY KEY, nazwa TEXT, region TEXT, moc_mw REAL, lat REAL, lng REAL)');
+    var stmt = baza.prepare('INSERT INTO farmy VALUES (?,?,?,?,?,?)');
+    FARM_SEED.forEach(function(wiersz) { stmt.run(wiersz); });
+    stmt.free();
+
+    var wynik = baza.exec('SELECT id, nazwa, region, moc_mw FROM farmy ORDER BY moc_mw DESC')[0];
+    kolumnyBazy = wynik.columns;
+    wierszeBazy = wynik.values;
+    renderujBaze();
+    document.getElementById('dane-info').textContent = wierszeBazy.length + ' wierszy · kliknij nagłówek kolumny aby sortować';
+  });
+
+  function renderujBaze() {
+    var kol = sortBaza.kol;
+    var kier = sortBaza.kier;
+    var posortowane = wierszeBazy.slice().sort(function(a, b) {
+      var av = a[kol], bv = b[kol];
+      if (typeof av === 'string') return kier * av.localeCompare(bv);
+      return kier * (av - bv);
+    });
+    document.getElementById('naglowki-danych').innerHTML = '<tr>' +
+      kolumnyBazy.map(function(c, i) {
+        var klasa = i === kol ? (kier === 1 ? 'rosnaco' : 'malejaco') : '';
+        return '<th scope="col" class="' + klasa + '" onclick="sortujBaze(' + i + ')">' + c + '</th>';
+      }).join('') + '</tr>';
+    document.getElementById('wiersze-danych').innerHTML = posortowane.map(function(wiersz) {
+      return '<tr>' + wiersz.map(function(komorka, i) {
+        var wartosc = kolumnyBazy[i] === 'region' ? decVoj(komorka) : komorka;
+        return '<td>' + wartosc + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+  }
+
+  function sortujBaze(kol) {
+    if (sortBaza.kol === kol) sortBaza.kier *= -1;
+    else { sortBaza.kol = kol; sortBaza.kier = kol <= 1 ? 1 : -1; }
+    renderujBaze();
+  }
+</script>
+</body>
+</html>

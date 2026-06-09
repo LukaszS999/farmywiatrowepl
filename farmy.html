@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista farm – farmywiatrowe.pl</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">
+    <img src="logo.png" alt="logo" style="height:34px;mix-blend-mode:screen;">
+    farmywiatrowe.pl
+  </a>
+  <div class="menu">
+    <a href="index.html">Strona główna</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="farmy.html">Lista farm</a>
+    <a href="katalog.html">Katalog turbin</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="dane.html">Dane</a>
+  </div>
+  <button class="hamburger" onclick="this.previousElementSibling.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Lista farm wiatrowych</h1>
+    <p>Dane z rejestru URE — 1 495 instalacji</p>
+  </div>
+  <div class="filtry">
+    <div style="flex:1 1 180px;">
+      <label>Szukaj</label>
+      <input type="text" id="szukaj" placeholder="Nazwa lub województwo…" oninput="renderujFarmy()" style="width:100%;">
+    </div>
+    <div style="flex:1 1 140px;">
+      <label>Min. moc: <span id="min-val">0</span> MW</label>
+      <input type="range" id="min-moc" min="0" max="200" value="0" oninput="document.getElementById('min-val').textContent=this.value; renderujFarmy()" style="width:100%;">
+    </div>
+    <div style="flex:1 1 140px;">
+      <label>Max. moc: <span id="max-val">200</span> MW</label>
+      <input type="range" id="max-moc" min="0" max="200" value="200" oninput="document.getElementById('max-val').textContent=this.value; renderujFarmy()" style="width:100%;">
+    </div>
+    <span class="wynik" id="wynik-farm"></span>
+  </div>
+  <div class="siatka-farm" id="siatka-farm"></div>
+</main>
+
+<script src="dane.js"></script>
+<script>
+  function renderujFarmy() {
+    const q = document.getElementById('szukaj').value.toLowerCase();
+    const minMoc = +document.getElementById('min-moc').value;
+    const maxMoc = +document.getElementById('max-moc').value;
+
+    const wyniki = FARM_SEED.filter(function(r) {
+      return r[3] >= minMoc && r[3] <= maxMoc &&
+        (!q || r[1].toLowerCase().includes(q) || decVoj(r[2]).toLowerCase().includes(q));
+    });
+
+    document.getElementById('wynik-farm').textContent = wyniki.length + ' wyników';
+    document.getElementById('siatka-farm').innerHTML = wyniki.map(function(r) {
+      return '<div class="karta-farmy">' +
+        '<div class="pasek"></div>' +
+        '<div class="tresc">' +
+          '<h4>' + r[1] + '</h4>' +
+          '<div class="wojewodztwo">' + decVoj(r[2]) + '</div>' +
+          '<div class="moc">' + r[3] + ' <span class="moc-opis">MW</span></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  renderujFarmy();
+</script>
+</body>
+</html>
